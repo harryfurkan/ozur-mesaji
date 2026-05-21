@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Mesajı</title>
+    <style>
+        body { background-color: #050505; color: #00ff88; font-family: 'Courier New', monospace; padding: 20px; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        #terminal { width: 90%; max-width: 400px; border: 1px solid #00ff88; padding: 20px; text-align: center; background: #050505; }
+        
+        /* Butonları saran kapsayıcı */
+        #btnContainer { margin-top: 30px; height: 100px; position: relative; display: flex; justify-content: center; align-items: center; }
+        
+        button { padding: 12px 25px; cursor: pointer; font-weight: bold; border: none; font-size: 16px; position: absolute; }
+        #evetBtn { left: 20%; background: #00ff88; color: #050505; }
+        #hayirBtn { right: 20%; background: #ff4444; color: white; transition: all 0.2s; }
+    </style>
+</head>
+<body>
+
+<div id="terminal">
+    <h2>[SİSTEM_ARAYÜZÜ]</h2>
+    <p id="msg"></p>
+    <div id="btnContainer" style="display:none;">
+        <button id="evetBtn" onclick="cevapVer('evet')">Evet</button>
+        <button id="hayirBtn" ontouchstart="kac(this)" onmouseover="kac(this)">Hayır</button>
+    </div>
+    <div id="responseArea" style="margin-top:20px;"></div>
+</div>
+
+<script>
+    const fullText = "Müstakbel Doktor, ses tonunla ilgili yaptığım yorum için çok üzgünüm. Beni affeder misin?";
+    let charIndex = 0;
+
+    function typeEffect() {
+        if (charIndex < fullText.length) {
+            document.getElementById("msg").innerHTML += fullText.charAt(charIndex);
+            charIndex++;
+            setTimeout(typeEffect, 30);
+        } else {
+            document.getElementById("btnContainer").style.display = "flex";
+        }
+    }
+
+    function kac(btn) {
+        // Butonu kapsayıcı div içinde rastgele konumlara atar
+        const container = document.getElementById('btnContainer');
+        const maxX = container.clientWidth - btn.clientWidth;
+        const maxY = container.clientHeight - btn.clientHeight;
+        
+        const newX = Math.random() * maxX;
+        const newY = Math.random() * maxY;
+        
+        btn.style.left = newX + "px";
+        btn.style.top = newY + "px";
+    }
+
+    function cevapVer(cevap) {
+        if (cevap === 'evet') {
+            document.getElementById("responseArea").innerHTML = ">>> İletişim onarıldı. Teşekkürler!";
+            document.getElementById("btnContainer").style.display = "none";
+        }
+    }
+
+    window.onload = typeEffect;
+</script>
+</body>
+</html>
